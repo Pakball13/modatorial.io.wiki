@@ -32,6 +32,7 @@ See [Rules & Fair Play Policy](Rules-and-Fair-Play-Policy) for the full details.
 | [**Bugs, Issues & Patches**](Bugs-Issues-and-Patches) | Full changelog and known issues |
 | [**Team**](Team) | Who's behind Modatorial.io |
 | [**Contributing**](Contributing) | How to help |
+| [**CHANGELOG**](Changelog) | What has changed? |
 
 ---
 
