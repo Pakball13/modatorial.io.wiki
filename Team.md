@@ -1,66 +1,117 @@
-# 👥 The Team
+# 🤝 Contributing to Modatorial.io
 
-Modatorial.io is built by a small crew of volunteers. Meet them below.
+First off — thank you. Every bug report, feature request, mod, and pull request makes the client better for everyone.
 
----
-
-## 🧑‍💻 Pakball13
-
-<!--
-> _i am pakball13 the original designer for this project this has been my passion project i tried once before i failed but now i am back with a working version!_
-> _- my role is to code the main things and test most of it maintain this the wiki etc.
-  - i am working on its code logic etc.
-  - my youtube channel will have a vid about this released: youtube.com/@pakball13_
--->
+This page explains how to contribute, what we expect, and how to get your changes merged.
 
 ---
 
-## 🧑‍💻 Roble Code
+## 📜 Before you start
 
-<!--
-> _ i just find issues and code a lil bit._
--->
+Please read:
 
+1. [Rules & Fair Play Policy](Rules-and-Fair-Play-Policy) — the hard line on cheating
+2. [How It Began](How-It-Began) — the project's philosophy
+3. [Roadmap](Roadmap) — what we're working on right now
 
----
-
-## 🎨 ModderBoii
-
-<!--
-> _ i am the image designer i made the logo and i will also work on audio design i also helped with the SVGS!_
--->
+**Cheating contributions are permanently banned.** No exceptions. If your PR enables automation, ESP, packet forgery, or anything that breaks fair play, it will be closed and you will be blocked from the repo.
 
 ---
 
-## 🤝 Contributors
+## 🗺️ Ways to Contribute
 
-A huge thank you to everyone who has submitted a bug report, suggested a feature, or contributed code.
+You don't have to write code to help.
 
-See the full list on the W.I.P
+### 🐛 Report a bug
+Open an Issue with the `bug` label. Include:
+
+- Client version (bottom-left of the chrome bar)
+- Browser + OS
+- Steps to reproduce
+- Console output (any `[ModLoader]` lines)
+- Screenshot if visual
+
+Well-documented bugs get fixed fast.
+
+### 💡 Suggest a feature
+Open an Issue with the `enhancement` label. Describe:
+
+- What the feature does
+- Why it improves the client
+- Any reference screenshots, mockups, or prior art
+
+Features with the most 👍 reactions get prioritized.
+
+### 📖 Improve the wiki
+Typos, missing info, unclear explanations — the wiki lives in the repo's **Wiki** tab. You can suggest edits by opening a Discussion.
+
+### 🎨 Design
+SVG icons, UI mockups, animation ideas, theme palettes. Post them in Discussions with the `design` tag.
+
+### 🎧 Audio
+Menu sounds, click feedback, ambient loops. Post in Discussions with the `audio` tag.
+
+### 🧪 Test
+Try Modatorial.io on different browsers and OSes. Report anything that breaks.
 
 ---
 
-## 🎯 Join the team
+## 🛠️ Writing a Mod
 
-We're always looking for help with:
+The easiest way to contribute code is to write a mod. See the [Mod Development Guide](../blob/main/MODDING.md) in the repo root.
 
-- **Mod development** — write mods using the `TerritorialMods` API
-- **UI/UX design** — improve the client look and feel
-- **Documentation** — expand this wiki, write tutorials
-- **Testing** — catch bugs on new browsers and OSes
-- **Community** — help answer questions in Discussions
+**Short version:**
 
-If you'd like to contribute, open a Discussion or reach out on GitHub.
+1. Create a folder in `mods/<your-mod-id>/`
+2. Add three files:
+   - `mod.json` — metadata
+   - `main.js` — mod logic
+   - `icon.png` — optional cover
+3. Register the folder name in `mods/manifest.json`
+4. Test → open a PR
+
+The `window.TerritorialMods` API gives you:
+
+- `api.on(event, fn)` — pub/sub events
+- `api.addHook(name, fn)` — engine-level hooks (`netSend`, `netRecv`, `preUpdate`, `postUpdate`, `preRender`, `postRender`, `keyDown`, `keyUp`, `mouseDown`, `mouseUp`, `mouseMove`)
+- `api.showToast(msg)` — on-screen toast
+- `api.addButton(text, onClick)` — floating button
+- `api.readModFile(mod, 'assets/foo.png', 'image')` — read files from your own folder
+- `api.setMenuBackground((ctx, w, h) => {})` — draw behind the menu UI
 
 ---
 
-## 💛 Support
+## 💻 Contributing to the Client
 
-Modatorial.io is free and always will be. If you'd like to support development, consider:
+Modatorial.io's client code lives in:
 
-- ⭐ Starring the repo
-- 🐛 Reporting bugs
-- 📝 Writing a mod
-- 💬 Sharing the project with others
+- `modLoader.js` — the mod loader, client chrome, layout engine, patchers
+- `css/client.css` — client styling and animations
+- `css/splash.css` — splash screen
+- `index.html` — splash
+- `game.html` — the game wrapper with `__TT__` internals expose line
 
-Thank you. 🚀
+### Code style
+
+- **Plain JavaScript**, no build step, no bundler
+- **2-space indentation**
+- **Single quotes** for strings (except in HTML/CSS)
+- **Semicolons** always
+- Prefer **`const`/`let`** over `var`
+- Prefer **early returns** over deep nesting
+- **Comment why, not what** — the code says what it does; comments explain intent
+- Keep functions small — under ~50 lines where possible
+
+### Naming
+
+- `camelCase` for variables and functions
+- `SCREAMING_SNAKE_CASE` for module constants
+- `PascalCase` for classes (rare in this codebase)
+- Prefix private helpers with `_` if there's a real risk of collision
+
+### Logging
+
+Every module logs through the loader's logger so users can grep:
+
+```js
+[ModLoader] your message here
