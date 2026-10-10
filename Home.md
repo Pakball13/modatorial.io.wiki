@@ -33,7 +33,7 @@ See [Rules & Fair Play Policy](Rules-and-Fair-Play-Policy) for the full details.
 | [**Team**](Team) | Who's behind Modatorial.io |
 | [**Contributing**](Contributing) | How to help |
 | [**CHANGELOG**](Changelog) | What has changed? |
-| [**Community**](Changelog) | Share your thoughts with the rest of us! |
+| [**Community**](Community) | Share your thoughts with the rest of us! |
 ---
 
 ## 🚀 Quick Start
